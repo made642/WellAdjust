@@ -1,0 +1,56 @@
+import { ArrowUpRight, Facebook, Instagram, MapPin, Phone } from "lucide-react";
+
+const services = [
+  "Bone Alignment",
+  "Chiropractic Adjustment",
+  "Ventosa Therapy",
+  "Natural Therapy"
+];
+
+export function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <div className="section-wrap">
+        <div className="footer-main">
+          <div className="footer-brand-column">
+            <a className="brand footer-brand" href="#home" aria-label="WellAdjust home">
+              <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>
+              <span className="brand-name"><strong>WellAdjust</strong><small>NATURAL CARE · BALANCED LIVING</small></span>
+            </a>
+            <p>Thoughtful care to help you move with ease, feel more balanced, and get back to what matters.</p>
+            <div className="footer-socials">
+              <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Visit Facebook (demo link)">
+                <Facebook size={17} />
+              </a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Visit Instagram (demo link)">
+                <Instagram size={17} />
+              </a>
+            </div>
+          </div>
+          <div className="footer-links">
+            <h3>Explore</h3>
+            <a href="#about">About the clinic</a>
+            <a href="#services">Our services</a>
+            <a href="#testimonials">Patient stories</a>
+            <a href="#contact">Contact us</a>
+          </div>
+          <div className="footer-links">
+            <h3>Our services</h3>
+            {services.map((service) => <a key={service} href="#services">{service}</a>)}
+            <a href="#services" className="footer-more">See all services <ArrowUpRight size={13} /></a>
+          </div>
+          <div className="footer-contact">
+            <h3>Visit WellAdjust</h3>
+            <p><MapPin size={16} aria-hidden="true" /><span>123 Wellness Avenue<br />Your City, Your Province</span></p>
+            <a href="tel:+639000000000"><Phone size={15} aria-hidden="true" /> +63 900 000 0000</a>
+            <a className="footer-contact-link" href="#contact">Plan your visit <ArrowUpRight size={14} /></a>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} WellAdjust. All rights reserved.</span>
+          <span>Care that moves with you.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
