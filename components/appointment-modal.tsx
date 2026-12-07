@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CalendarDays, X } from "lucide-react";
 
-const CLINIC_EMAIL = "hello@welladjust.com";
+const CLINIC_EMAIL = "welladjust@gmail..com";
 
 type AppointmentModalProps = {
   open: boolean;
