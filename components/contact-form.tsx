@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 
-const CLINIC_EMAIL = "hello@welladjust.com";
+const CLINIC_EMAIL = "welladjust@gmail.com";
 
 export function ContactForm() {
   const [status, setStatus] = useState("");
