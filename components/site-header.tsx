@@ -45,7 +45,7 @@ export function SiteHeader({ onBook }: SiteHeaderProps) {
             <span />
           </span>
           <span className="brand-name">
-            <strong>WellAdjust</strong>
+            <strong>Well Adjust Athletic Recovery and Wellness Clinic</strong>
             <small>NATURAL CARE · BALANCED LIVING</small>
           </span>
         </a>
