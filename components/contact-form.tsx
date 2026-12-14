@@ -16,7 +16,7 @@ export function ContactForm() {
     const email = String(formData.get("email") ?? "");
     const message = String(formData.get("message") ?? "");
     const body = [
-      `Hello Well Adjust Athletic Recovery and Wellness Clinic ,`,
+      `Hello Well Adjust Athletic Recovery and Wellness Clinic,`,
       ``,
       message,
       ``,
@@ -25,7 +25,7 @@ export function ContactForm() {
       `Email: ${email}`
     ].join("\n");
     window.location.href = `mailto:${CLINIC_EMAIL}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(body)}`;
-    setStatus("Your email app should open with your message ready to send. Please replace the demo clinic email before launch.");
+    setStatus("Your email app should open with your message ready to send.");
     event.currentTarget.reset();
   }
 

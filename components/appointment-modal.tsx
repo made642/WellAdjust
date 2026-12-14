@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CalendarDays, X } from "lucide-react";
 
-const CLINIC_EMAIL = "welladjust@gmail..com";
+const CLINIC_EMAIL = "welladjust@gmail.com";
 
 type AppointmentModalProps = {
   open: boolean;
@@ -36,10 +36,10 @@ export function AppointmentModal({ open, onClose, initialService = "" }: Appoint
     const formData = new FormData(event.currentTarget);
     const name = String(formData.get("name") ?? "");
     const phone = String(formData.get("phone") ?? "");
-    const service = String(formData.get("service") ?? "General consultation");
+    const service = String(formData.get("service") ?? "Free assessment & diagnosis");
     const preferredTime = String(formData.get("preferredTime") ?? "Flexible");
     const body = [
-      `Hello WellAdjust, I'd like to request an appointment.`,
+      `Hello Well Adjust Athletic Recovery and Wellness Clinic, I'd like to request an appointment.`,
       ``,
       `Name: ${name}`,
       `Phone: ${phone}`,
@@ -47,7 +47,7 @@ export function AppointmentModal({ open, onClose, initialService = "" }: Appoint
       `Preferred date/time: ${preferredTime}`
     ].join("\n");
     window.location.href = `mailto:${CLINIC_EMAIL}?subject=${encodeURIComponent("Appointment request")}&body=${encodeURIComponent(body)}`;
-    setMessage("Your email app should open with this request ready to send. Please replace the demo clinic email before launch.");
+    setMessage("Your email app should open with this appointment request ready to send.");
     event.currentTarget.reset();
   }
 
@@ -81,15 +81,15 @@ export function AppointmentModal({ open, onClose, initialService = "" }: Appoint
           </label>
           <label>
             Service
-            <select name="service" defaultValue={initialService || "General consultation"}>
-              <option>General consultation</option>
-              <option>Bone Alignment</option>
-              <option>Chiropractic Adjustment</option>
+            <select name="service" defaultValue={initialService || "Free assessment & diagnosis"}>
+              <option>Free assessment &amp; diagnosis</option>
+              <option>Bonesetting</option>
+              <option>Acupuncture</option>
+              <option>TMJ Disorder Relief</option>
+              <option>Sciatica Relief</option>
               <option>Ventosa Therapy</option>
-              <option>Natural Therapy</option>
-              <option>Back Pain Treatment</option>
-              <option>Neck Pain Relief</option>
-              <option>Muscle Recovery Therapy</option>
+              <option>Natural Medicine Therapy</option>
+              <option>Athletic Recovery Therapy</option>
               <option>Joint Mobility Treatment</option>
             </select>
           </label>

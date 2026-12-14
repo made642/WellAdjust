@@ -14,6 +14,8 @@ const testimonials = [
   "my shoulder pain is gone thank you well adjust. best price in the market very friendly staff will come back soon",
 ];
 
+export const testimonialCount = testimonials.length;
+
 export function TestimonialSlider() {
   const [active, setActive] = useState(0);
   const changeSlide = (direction: number) => {
@@ -27,7 +29,7 @@ export function TestimonialSlider() {
         {Array.from({ length: 5 }, (_, index) => <Star key={index} size={15} fill="currentColor" aria-hidden="true" />)}
       </div>
       <p className="testimonial-quote" aria-live="polite">&ldquo;{testimonials[active]}&rdquo;</p>
-      <p className="testimonial-attribution">A Well Adjust Athletic Recovery client <span>·</span> Verified patient</p>
+      <p className="testimonial-attribution">A Well Adjust Athletic Recovery and Wellness Clinic client <span>·</span> Verified patient</p>
       <div className="testimonial-controls">
         <button className="icon-button" type="button" onClick={() => changeSlide(-1)} aria-label="Previous testimonial">
           <ChevronLeft size={19} />

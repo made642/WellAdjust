@@ -12,6 +12,7 @@ import {
   ChevronDown,
   HeartPulse,
   Leaf,
+  Mail,
   MoveUpRight,
   Search,
   ShieldCheck,
@@ -28,20 +29,32 @@ import { ContactForm } from "@/components/contact-form";
 import { ServiceCard, type ClinicService } from "@/components/service-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { TestimonialSlider } from "@/components/testimonial-slider";
+import { TestimonialSlider, testimonialCount } from "@/components/testimonial-slider";
 
 const services: ClinicService[] = [
   {
-    title: "Bone Alignment",
-    description: "Gentle, individualized care focused on alignment, posture, and comfortable movement.",
+    title: "Bonesetting",
+    description: "Traditional bonesetting focused on alignment, mobility, and your recovery goals.",
     category: "Alignment",
     icon: Bone
   },
   {
-    title: "Chiropractic Adjustment",
-    description: "Hands-on adjustments tailored to your needs and guided by a thoughtful assessment.",
-    category: "Alignment",
+    title: "Acupuncture",
+    description: "Acupuncture care tailored to your needs as part of a natural medicine and recovery approach.",
+    category: "Recovery",
     icon: Activity
+  },
+  {
+    title: "TMJ Disorder Relief",
+    description: "Care focused on supporting jaw comfort and function for people with TMJ-related concerns.",
+    category: "Relief",
+    icon: Stethoscope
+  },
+  {
+    title: "Sciatica Relief",
+    description: "Personalized support for sciatica-related discomfort and mobility.",
+    category: "Relief",
+    icon: PersonStanding
   },
   {
     title: "Ventosa Therapy",
@@ -50,26 +63,14 @@ const services: ClinicService[] = [
     icon: Wind
   },
   {
-    title: "Natural Therapy",
-    description: "A considered mix of natural wellness techniques to support your everyday wellbeing.",
+    title: "Natural Medicine Therapy",
+    description: "Natural approaches to support wellbeing and recovery for athletes and the public.",
     category: "Recovery",
     icon: Leaf
   },
   {
-    title: "Back Pain Treatment",
-    description: "Personalized care to address back discomfort and help restore everyday mobility.",
-    category: "Relief",
-    icon: PersonStanding
-  },
-  {
-    title: "Neck Pain Relief",
-    description: "Gentle support for neck tension, posture, and a more comfortable range of motion.",
-    category: "Relief",
-    icon: Stethoscope
-  },
-  {
-    title: "Muscle Recovery Therapy",
-    description: "Recovery-focused treatments to help ease muscle tightness after activity or strain.",
+    title: "Athletic Recovery Therapy",
+    description: "Recovery-focused care to support movement and comfort after training or everyday activity.",
     category: "Recovery",
     icon: Dumbbell
   },
@@ -107,7 +108,7 @@ const reasons = [
 const faqs = [
   {
     question: "What happens at my first appointment?",
-    answer: "We will listen to your concerns, discuss your health history, and talk through an appropriate care plan before beginning any treatment."
+    answer: "We begin with a free assessment and diagnosis, discuss your concerns and options, and talk through each procedure before anything begins."
   },
   {
     question: "Do I need to prepare for a session?",
@@ -193,7 +194,7 @@ export default function HomePage() {
             >
               <span className="hero-eyebrow"><span /> NATURAL CARE. A MORE BALANCED YOU.</span>
               <h1>Restore Balance,<br />Relieve Pain,<br /><em>Live Better.</em></h1>
-              <p>Personalized chiropractic and traditional wellness care to help you move with greater ease and feel more like yourself.</p>
+              <p>A natural medicine and recovery clinic for athletes and the public, specializing in bonesetting, acupuncture, TMJ disorder relief, and sciatica care.</p>
               <div className="hero-actions">
                 <button className="btn btn-primary" type="button" onClick={() => openAppointment()}>
                   Book your appointment <ArrowUpRight size={16} aria-hidden="true" />
@@ -216,9 +217,9 @@ export default function HomePage() {
 
         <section className="intro-strip" aria-label="Clinic highlights">
           <div className="section-wrap intro-strip-inner">
-            <p><span>01</span> Thoughtful, personalized care</p>
-            <p><span>02</span> Traditional &amp; natural therapies</p>
-            <p><span>03</span> Your comfort comes first</p>
+            <p><span>01</span> Free assessment &amp; diagnosis</p>
+            <p><span>02</span> Discussion before every procedure</p>
+            <p><span>03</span> By appointment · Open daily</p>
           </div>
         </section>
 
@@ -231,8 +232,8 @@ export default function HomePage() {
           <div className="about-copy reveal">
             <span className="section-kicker">About WellAdjust</span>
             <h2 className="section-heading">Care that sees the <span className="gold-text">whole you.</span></h2>
-            <p className="section-copy">At WellAdjust, we believe feeling well starts with being heard. Our clinic brings together chiropractic care, traditional bonesetting, and natural therapies in a calm, supportive setting—so your care feels personal from the very first conversation.</p>
-            <p className="about-support-copy">Every person arrives with a different story. We take time to understand yours, explain your options, and support your next steps with care and respect.</p>
+            <p className="section-copy">Well Adjust Athletic Recovery and Wellness Clinic provides natural medicine and recovery care for athletes and the public. We specialize in bonesetting, acupuncture, TMJ disorder relief, and sciatica care.</p>
+            <p className="about-support-copy">Every visit starts with a free assessment and diagnosis. We discuss your concerns and explain each procedure before beginning, so you can make an informed decision about your care.</p>
             <div className="mission-vision">
               <div><span>OUR MISSION</span><p>To make thoughtful, accessible care part of a more comfortable, confident everyday life.</p></div>
               <div><span>OUR VISION</span><p>A community where people feel supported in moving well and living with balance.</p></div>
@@ -268,7 +269,7 @@ export default function HomePage() {
             <div>
               <span className="section-kicker">How we can help</span>
               <h2 className="section-heading">Feel better, <span className="gold-text">your way.</span></h2>
-              <p className="section-copy">Explore supportive services designed around your comfort, mobility, and wellness goals.</p>
+              <p className="section-copy">Explore natural medicine and recovery services for athletes and the public, including bonesetting, acupuncture, TMJ disorder relief, and sciatica care.</p>
             </div>
             <button className="btn btn-outline services-book" type="button" onClick={() => openAppointment()}>
               Find your starting point <ArrowUpRight size={15} aria-hidden="true" />
@@ -304,7 +305,7 @@ export default function HomePage() {
           {visibleServices.length === 0 && (
             <p className="no-services" role="status">No services match that search. Try another term or choose a different category.</p>
           )}
-          <p className="care-note"><ShieldCheck size={16} aria-hidden="true" /> A consultation helps us understand your needs and discuss suitable care options.</p>
+          <p className="care-note"><ShieldCheck size={16} aria-hidden="true" /> Free assessment &amp; diagnosis, with discussion before every procedure.</p>
         </section>
 
         <section className="testimonial-section" id="testimonials">
@@ -313,7 +314,7 @@ export default function HomePage() {
               <span className="section-kicker">Kind words</span>
               <h2 className="section-heading">The best measure is <span className="gold-text">how you feel.</span></h2>
               <p>Real experiences from people who chose to make their wellbeing a priority.</p>
-              <div className="testimonial-count"><span>03</span> STORIES OF FEELING BETTER</div>
+              <div className="testimonial-count"><span>{String(testimonialCount).padStart(2, "0")}</span> STORIES OF FEELING BETTER</div>
             </div>
             <div className="reveal"><TestimonialSlider /></div>
           </div>
@@ -359,24 +360,28 @@ export default function HomePage() {
               <div className="contact-details reveal">
                 <div className="contact-detail">
                   <span className="contact-detail-icon"><MoveUpRight size={19} aria-hidden="true" /></span>
-                  <div><h3>Come by</h3><p>123 Wellness Avenue<br />Your City, Your Province</p><a href="https://www.google.com/maps/search/?api=1&query=Your+Clinic+Address" target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={13} /></a></div>
+                  <div><h3>Come by</h3><p>3974 Kaunlaran St., Karangalan Village<br />Manggahan, Pasig</p><a href="https://www.google.com/maps/search/?api=1&query=3974+Kaunlaran+St.+Karangalan+Village+Manggahan+Pasig" target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={13} /></a></div>
                 </div>
                 <div className="contact-detail">
                   <span className="contact-detail-icon"><Activity size={19} aria-hidden="true" /></span>
-                  <div><h3>Give us a call</h3><p>We&apos;re happy to answer your questions.</p><a href="tel:+639000000000">+63 900 000 0000 <ArrowUpRight size={13} /></a></div>
+                  <div><h3>Give us a call</h3><p>We&apos;re happy to answer your questions.</p><a href="tel:+639566451283">+63 956 645 1283 <ArrowUpRight size={13} /></a></div>
+                </div>
+                <div className="contact-detail">
+                  <span className="contact-detail-icon"><Mail size={19} aria-hidden="true" /></span>
+                  <div><h3>Email us</h3><a href="mailto:welladjust@gmail.com">welladjust@gmail.com <ArrowUpRight size={13} /></a></div>
                 </div>
                 <div className="contact-detail">
                   <span className="contact-detail-icon"><Check size={19} aria-hidden="true" /></span>
-                  <div><h3>Clinic hours</h3><p>Monday – Saturday<br />9:00 AM – 6:00 PM</p></div>
+                  <div><h3>Clinic hours</h3><p>By appointment<br />Open daily: 8:00 AM – 9:00 PM</p></div>
                 </div>
                 <div className="map-placeholder">
                   <iframe
-                    title="Map placeholder for WellAdjust clinic"
-                    src="https://www.google.com/maps?q=Your+Clinic+Address&output=embed"
+                    title="Map showing Well Adjust Athletic Recovery and Wellness Clinic"
+                    src="https://www.google.com/maps?q=3974+Kaunlaran+St.+Karangalan+Village+Manggahan+Pasig&output=embed"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   />
-                  <div className="map-caption"><span className="map-pin"><MoveUpRight size={14} /></span><span><strong>Find your way to us</strong><small>Replace with your clinic&apos;s map location</small></span></div>
+                  <div className="map-caption"><span className="map-pin"><MoveUpRight size={14} /></span><span><strong>Find your way to us</strong><small>3974 Kaunlaran St., Karangalan Village, Manggahan, Pasig</small></span></div>
                 </div>
               </div>
               <div className="contact-form-panel reveal">
@@ -386,7 +391,7 @@ export default function HomePage() {
             </div>
             <div className="contact-cta reveal">
               <div><span>Prefer a quick chat?</span><p>Reach out on WhatsApp and we&apos;ll be glad to help.</p></div>
-              <a className="btn btn-primary" href="https://wa.me/639000000000?text=Hello%20WellAdjust%2C%20I%20have%20a%20question." target="_blank" rel="noreferrer">
+              <a className="btn btn-primary" href="https://wa.me/639566451283?text=Hello%20WellAdjust%2C%20I%20have%20a%20question." target="_blank" rel="noreferrer">
                 Chat on WhatsApp <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
@@ -394,7 +399,7 @@ export default function HomePage() {
         </section>
       </main>
       <SiteFooter />
-      <a className="floating-social" href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Message WellAdjust on Facebook (demo link)">
+      <a className="floating-social" href="https://www.facebook.com/profile.php?id=100093076503314" target="_blank" rel="noreferrer" aria-label="Message Well Adjust Athletic Recovery and Wellness Clinic on Facebook">
         <span className="floating-social-icon"><Leaf size={19} aria-hidden="true" /></span>
         <span>Let&apos;s talk</span>
         <ArrowUpRight size={14} aria-hidden="true" />
