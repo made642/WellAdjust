@@ -13,13 +13,13 @@ export function SiteFooter() {
       <div className="section-wrap">
         <div className="footer-main">
           <div className="footer-brand-column">
-            <a className="brand footer-brand" href="#home" aria-label="Well Adjust Athletic Recovery home">
+            <a className="brand footer-brand" href="#home" aria-label="Well Adjust Athletic Recovery and Wellness Clinic home">
               <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>
-              <span className="brand-name"><strong>Well Adjust Athletic and Wellness Clinic</strong><small>NATURAL CARE · BALANCED LIVING</small></span>
+              <span className="brand-name"><strong>Well Adjust Athletic Recovery and Wellness Clinic</strong><small>NATURAL CARE · BALANCED LIVING</small></span>
             </a>
             <p>Thoughtful care to help you move with ease, feel more balanced, and get back to what matters.</p>
             <div className="footer-socials">
-              <a href="https://www.facebook.com/profile.php?id=100093076503314" target="_blank" rel="noreferrer" aria-label="Visit Facebook (demo link)">
+              <a href="https://www.facebook.com/profile.php?id=100093076503314" target="_blank" rel="noreferrer" aria-label="Visit Well Adjust Athletic Recovery and Wellness Clinic on Facebook">
                 <Facebook size={17} />
               </a>
             </div>
@@ -39,7 +39,7 @@ export function SiteFooter() {
           <div className="footer-contact">
             <h3>Visit Well Adjust Athletic Recovery and Wellness Clinic</h3>
             <p><MapPin size={16} aria-hidden="true" /><span>3974 Kaunlaran St. Karangalan Village <br /> Brgy. Manggahan Pasig City, Metro Manila</span></p>
-            <a href="tel:+639566451283"><Phone size={15} aria-hidden="true" /> +63 956 645 1283 / +63 992 319 6788 </a>
+            <a href="tel:+639566451283"><Phone size={15} aria-hidden="true" /> +63 956 645 1283 </a>
             <a className="footer-contact-link" href="#contact">Plan your visit <ArrowUpRight size={14} /></a>
           </div>
         </div>

@@ -16,7 +16,7 @@ export function ContactForm() {
     const email = String(formData.get("email") ?? "");
     const message = String(formData.get("message") ?? "");
     const body = [
-      `Hello Well Adjust Athletic Recovery and Wellness Clinic ,`,
+      `Hello Well Adjust Athletic Recovery and Wellness Clinic,`,
       ``,
       message,
       ``,

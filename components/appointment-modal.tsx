@@ -39,7 +39,7 @@ export function AppointmentModal({ open, onClose, initialService = "" }: Appoint
     const service = String(formData.get("service") ?? "General consultation");
     const preferredTime = String(formData.get("preferredTime") ?? "Flexible");
     const body = [
-      `Hello WellAdjust, I'd like to request an appointment.`,
+      `Hello Well Adjust Athletic Recovery and Wellness Clinic, I'd like to request an appointment.`,
       ``,
       `Name: ${name}`,
       `Phone: ${phone}`,

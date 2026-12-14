@@ -28,7 +28,7 @@ import { ContactForm } from "@/components/contact-form";
 import { ServiceCard, type ClinicService } from "@/components/service-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { TestimonialSlider } from "@/components/testimonial-slider";
+import { TestimonialSlider, testimonialCount } from "@/components/testimonial-slider";
 
 const services: ClinicService[] = [
   {
@@ -313,7 +313,7 @@ export default function HomePage() {
               <span className="section-kicker">Kind words</span>
               <h2 className="section-heading">The best measure is <span className="gold-text">how you feel.</span></h2>
               <p>Real experiences from people who chose to make their wellbeing a priority.</p>
-              <div className="testimonial-count"><span>03</span> STORIES OF FEELING BETTER</div>
+              <div className="testimonial-count"><span>{String(testimonialCount).padStart(2, "0")}</span> STORIES OF FEELING BETTER</div>
             </div>
             <div className="reveal"><TestimonialSlider /></div>
           </div>
@@ -363,7 +363,7 @@ export default function HomePage() {
                 </div>
                 <div className="contact-detail">
                   <span className="contact-detail-icon"><Activity size={19} aria-hidden="true" /></span>
-                  <div><h3>Give us a call</h3><p>We&apos;re happy to answer your questions.</p><a href="tel:+639000000000">+63 900 000 0000 <ArrowUpRight size={13} /></a></div>
+                  <div><h3>Give us a call</h3><p>We&apos;re happy to answer your questions.</p><a href="tel:+639566451283">+63 956 645 1283 <ArrowUpRight size={13} /></a></div>
                 </div>
                 <div className="contact-detail">
                   <span className="contact-detail-icon"><Check size={19} aria-hidden="true" /></span>
@@ -386,7 +386,7 @@ export default function HomePage() {
             </div>
             <div className="contact-cta reveal">
               <div><span>Prefer a quick chat?</span><p>Reach out on WhatsApp and we&apos;ll be glad to help.</p></div>
-              <a className="btn btn-primary" href="https://wa.me/639000000000?text=Hello%20WellAdjust%2C%20I%20have%20a%20question." target="_blank" rel="noreferrer">
+              <a className="btn btn-primary" href="https://wa.me/639566451283?text=Hello%20WellAdjust%2C%20I%20have%20a%20question." target="_blank" rel="noreferrer">
                 Chat on WhatsApp <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
@@ -394,7 +394,7 @@ export default function HomePage() {
         </section>
       </main>
       <SiteFooter />
-      <a className="floating-social" href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Message WellAdjust on Facebook (demo link)">
+      <a className="floating-social" href="https://www.facebook.com/profile.php?id=100093076503314" target="_blank" rel="noreferrer" aria-label="Message Well Adjust Athletic Recovery and Wellness Clinic on Facebook">
         <span className="floating-social-icon"><Leaf size={19} aria-hidden="true" /></span>
         <span>Let&apos;s talk</span>
         <ArrowUpRight size={14} aria-hidden="true" />
