@@ -4,18 +4,19 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "WellAdjust | Natural Care, Balanced Living",
   description:
-    "Thoughtful chiropractic and traditional bonesetting care for better movement, pain relief, and everyday wellbeing.",
+    "Natural medicine and recovery care for athletes and the public, specializing in bonesetting, acupuncture, TMJ disorder relief, and sciatica care.",
   keywords: [
-    "chiropractic care",
-    "bone alignment",
-    "ventosa therapy",
-    "natural therapy",
-    "wellness and rehabilitation"
+    "natural medicine",
+    "athletic recovery",
+    "bonesetting",
+    "acupuncture",
+    "TMJ disorder relief",
+    "sciatica care"
   ],
   openGraph: {
     title: "WellAdjust | Natural Care, Balanced Living",
     description:
-      "Restore balance, relieve pain, and move with confidence with personalized, natural care.",
+      "Natural medicine and recovery care for athletes and the public, with bonesetting, acupuncture, TMJ disorder relief, and sciatica care.",
     type: "website"
   },
   robots: {
