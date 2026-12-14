@@ -17,7 +17,7 @@ export function SiteFooter() {
               <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>
               <span className="brand-name"><strong>Well Adjust Athletic Recovery and Wellness Clinic</strong><small>NATURAL CARE · BALANCED LIVING</small></span>
             </a>
-            <p>Natural medicine and recovery care for athletes and the public.</p>
+            <p>Thoughtful care to help you move with ease, feel more balanced, and get back to what matters.</p>
             <div className="footer-socials">
               <a href="https://www.facebook.com/profile.php?id=100093076503314" target="_blank" rel="noreferrer" aria-label="Visit Well Adjust Athletic Recovery and Wellness Clinic on Facebook">
                 <Facebook size={17} />
