@@ -38,15 +38,14 @@ export function BookingPage({ open, onOpen, onClose }: BookingPageProps) {
     <>
       <section className="booking-section section-wrap" id="booking">
         <div className="booking-heading">
-          <span className="section-kicker">Schedule your visit</span>
-          <h2 className="section-heading">Choose a time that <span className="gold-text">works for you.</span></h2>
-          <p>View current availability and book directly through Google Calendar. Confirmed bookings are removed from available times.</p>
+          <h2 className="section-heading">Book a <span className="gold-text">session.</span></h2>
+          <p>Choose an available time. Booked times are removed from availability.</p>
           <button className="btn btn-primary" type="button" onClick={onOpen}>
             Book now <ArrowUpRight size={16} aria-hidden="true" />
           </button>
         </div>
         <p className="booking-fallback">
-          Prefer to book directly? <a href={bookingPageUrl} target="_blank" rel="noreferrer">Open the Google booking page</a>.
+          <a href={bookingPageUrl} target="_blank" rel="noreferrer">Open booking page in a new tab</a>
         </p>
       </section>
 
@@ -67,10 +66,7 @@ export function BookingPage({ open, onOpen, onClose }: BookingPageProps) {
             ref={dialogRef}
           >
             <div className="booking-modal-header">
-              <div>
-                <span className="section-kicker">Schedule your visit</span>
-                <h2 id="booking-modal-title">Book an appointment</h2>
-              </div>
+              <h2 id="booking-modal-title">Choose a session time</h2>
               <button className="icon-button" type="button" onClick={onClose} aria-label="Close booking calendar">
                 <X size={20} aria-hidden="true" />
               </button>
@@ -84,7 +80,7 @@ export function BookingPage({ open, onOpen, onClose }: BookingPageProps) {
               />
             </div>
             <p className="booking-fallback">
-              If the calendar does not load, <a href={bookingPageUrl} target="_blank" rel="noreferrer">open the Google booking page directly</a>.
+              Calendar not loading? <a href={bookingPageUrl} target="_blank" rel="noreferrer">Open booking page</a>
             </p>
           </div>
         </div>
