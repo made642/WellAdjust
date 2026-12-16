@@ -24,7 +24,7 @@ import {
   PersonStanding,
   Stethoscope
 } from "lucide-react";
-import { AppointmentModal } from "@/components/appointment-modal";
+import { BookingPage } from "@/components/booking-page";
 import { ContactForm } from "@/components/contact-form";
 import { ServiceCard, type ClinicService } from "@/components/service-card";
 import { SiteFooter } from "@/components/site-footer";
@@ -120,7 +120,7 @@ const faqs = [
   },
   {
     question: "Can I book online?",
-    answer: "Use the appointment request form to prepare an email for our team. This demo website does not process or store bookings; your visit is confirmed directly with the clinic."
+    answer: "Choose an available appointment time in the booking calendar on this page. Google Calendar will confirm your booking."
   }
 ];
 
@@ -128,8 +128,7 @@ const filters = ["All", "Alignment", "Relief", "Recovery"] as const;
 type ServiceFilter = (typeof filters)[number];
 
 export default function HomePage() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState("");
+  const [bookingOpen, setBookingOpen] = useState(false);
   const [filter, setFilter] = useState<ServiceFilter>("All");
   const [search, setSearch] = useState("");
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
@@ -167,15 +166,14 @@ export default function HomePage() {
     };
   }, []);
 
-  function openAppointment(service = "") {
-    setSelectedService(service);
-    setModalOpen(true);
+  function openBooking() {
+    setBookingOpen(true);
   }
 
   return (
     <div className="page-shell">
       <a className="skip-link" href="#main">Skip to content</a>
-      <SiteHeader onBook={() => openAppointment()} />
+      <SiteHeader onBook={openBooking} />
       <main id="main">
         <section className="hero-section" id="home">
           <div
@@ -196,7 +194,7 @@ export default function HomePage() {
               <h1>Restore Balance,<br />Relieve Pain,<br /><em>Live Better.</em></h1>
               <p>A natural medicine and recovery clinic for athletes and the public, specializing in bonesetting, acupuncture, TMJ disorder relief, and sciatica care.</p>
               <div className="hero-actions">
-                <button className="btn btn-primary" type="button" onClick={() => openAppointment()}>
+                <button className="btn btn-primary" type="button" onClick={openBooking}>
                   Book your appointment <ArrowUpRight size={16} aria-hidden="true" />
                 </button>
                 <a className="hero-secondary-link" href="#services">Explore our services <ArrowDown size={15} aria-hidden="true" /></a>
@@ -271,7 +269,7 @@ export default function HomePage() {
               <h2 className="section-heading">Feel better, <span className="gold-text">your way.</span></h2>
               <p className="section-copy">Explore natural medicine and recovery services for athletes and the public, including bonesetting, acupuncture, TMJ disorder relief, and sciatica care.</p>
             </div>
-            <button className="btn btn-outline services-book" type="button" onClick={() => openAppointment()}>
+            <button className="btn btn-outline services-book" type="button" onClick={openBooking}>
               Find your starting point <ArrowUpRight size={15} aria-hidden="true" />
             </button>
           </div>
@@ -298,7 +296,7 @@ export default function HomePage() {
           <div className="service-grid">
             {visibleServices.map((service, index) => (
               <div className="reveal" key={service.title} style={{ transitionDelay: `${(index % 4) * 70}ms` }}>
-                <ServiceCard service={service} onLearnMore={(selected) => openAppointment(selected.title)} />
+                <ServiceCard service={service} onLearnMore={openBooking} />
               </div>
             ))}
           </div>
@@ -307,6 +305,12 @@ export default function HomePage() {
           )}
           <p className="care-note"><ShieldCheck size={16} aria-hidden="true" /> Free assessment &amp; diagnosis, with discussion before every procedure.</p>
         </section>
+
+        <BookingPage
+          open={bookingOpen}
+          onOpen={openBooking}
+          onClose={() => setBookingOpen(false)}
+        />
 
         <section className="testimonial-section" id="testimonials">
           <div className="testimonial-layout section-wrap">
@@ -409,7 +413,6 @@ export default function HomePage() {
           <ArrowUp size={18} aria-hidden="true" />
         </button>
       )}
-      <AppointmentModal open={modalOpen} onClose={() => setModalOpen(false)} initialService={selectedService} />
     </div>
   );
 }
