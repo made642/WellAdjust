@@ -128,6 +128,7 @@ const filters = ["All", "Alignment", "Relief", "Recovery"] as const;
 type ServiceFilter = (typeof filters)[number];
 
 export default function HomePage() {
+  const [bookingOpen, setBookingOpen] = useState(false);
   const [filter, setFilter] = useState<ServiceFilter>("All");
   const [search, setSearch] = useState("");
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
@@ -166,7 +167,7 @@ export default function HomePage() {
   }, []);
 
   function openBooking() {
-    document.getElementById("booking")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setBookingOpen(true);
   }
 
   return (
@@ -305,7 +306,11 @@ export default function HomePage() {
           <p className="care-note"><ShieldCheck size={16} aria-hidden="true" /> Free assessment &amp; diagnosis, with discussion before every procedure.</p>
         </section>
 
-        <BookingPage />
+        <BookingPage
+          open={bookingOpen}
+          onOpen={openBooking}
+          onClose={() => setBookingOpen(false)}
+        />
 
         <section className="testimonial-section" id="testimonials">
           <div className="testimonial-layout section-wrap">
